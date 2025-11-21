@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Nhập thông tin bệnh nhân</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <h2>Thông tin bệnh nhân</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <label>Mã BN:</label>
+    <input type="text" name="ma_bn" required><br>
+
+    <label>Họ tên:</label>
+    <input type="text" name="ho_ten" required><br>
+
+    <label>Giới tính:</label>
+    <select name="gioi_tinh">
+      <option value="1">Nam</option>
+      <option value="2">Nữ</option>
+      <option value="3">Khác</option>
+    </select><br>
+
+    <label>CCCD:</label>
+    <input type="text" name="so_cccd"><br>
+
+    <label>Quốc tịch:</label>
+    <input type="text" name="ma_quoctich"><br>
+
+    <label>Dân tộc:</label>
+    <input type="text" name="ma_dantoc"><br>
+
+    <label>Ngày sinh:</label>
+    <input type="text" name="ngay_sinh"><br>
+    
+    <label>Diện thoại:</label>
+    <input type="text" name="dien_thoai"><br>
+
+    <label>BHYT:</label>
+    <input type="text" name="ma_the_bhyt"><br>
+
+    <label>Lý do nhập viện:</label>
+    <input type="text" name="ly_do_vnt"><br>
+
+
+    <label>Tỉnh/Thành phố:</label>
+    <select id="tinh" name="ma_tinh" required>
+      <option value="">-- Chọn tỉnh --</option>
+      {% for t in tinh_list %}
+        <option value="{{ t.ma_tinh }}">{{ t.ten_tinh }}</option>
+      {% endfor %}
+    </select><br>
+
+    <label>Quận/Huyện:</label>
+    <select id="huyen" name="ma_huyen" required>
+      <option value="">-- Chọn huyện --</option>
+    </select><br>
+
+    <label>Xã/Phường:</label>
+    <select id="xa" name="ma_xa" required>
+      <option value="">-- Chọn xã --</option>
+    </select><br>
+
+    <button type="submit">Lưu bệnh nhân</button>
+  </form>
+
+</body>
+</html>
